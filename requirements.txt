@@ -1,0 +1,24 @@
+# A股量化交易系统依赖
+# Data Layer
+akshare>=1.14.0        # A股数据获取（免费无限制）
+pandas>=2.0.0          # 数据处理
+numpy>=1.24.0          # 数值计算
+
+# Backtest Engine
+backtrader>=1.9.78     # 回测引擎
+
+# Technical Analysis
+ta>=0.11.0             # 技术指标库（纯Python，易安装）
+pandas-ta>=0.3.14b     # pandas技术分析扩展
+
+# Visualization
+plotly>=5.18.0         # 交互式图表
+matplotlib>=3.8.0      # 静态图表
+
+# Performance Analysis
+quantstats>=0.0.62     # 量化绩效分析
+
+# Utilities
+loguru>=0.7.0          # 日志管理
+python-dotenv>=1.0.0   # 环境变量
+tqdm>=4.66.0           # 进度条

@@ -1,0 +1,18 @@
+[package]
+name = "quant-cli"
+version.workspace = true
+edition.workspace = true
+description = "CLI tools for QuantA quantitative trading platform"
+
+[[bin]]
+name = "qcli"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+quant-data = { path = "../quant-data" }
+quant-core = { path = "../quant-core" }
+regex = "1"

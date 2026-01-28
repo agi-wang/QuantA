@@ -1,0 +1,30 @@
+[package]
+name = "quant-server"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+axum = "0.7"
+tower-http = { version = "0.5", features = ["cors", "trace"] }
+chrono = { version = "0.4", features = ["serde"] }
+rayon = "1.10"
+rusqlite = "0.30"
+
+# 嵌入前端静态文件
+rust-embed = "8"
+mime_guess = "2"
+
+# 环境变量配置
+dotenvy = "0.15"
+
+quant-data = { path = "../quant-data" }
+quant-core = { path = "../quant-core" }
+
