@@ -25,18 +25,21 @@ pub struct FuturesContract {
 /// 期货数据提供者
 pub struct FuturesProvider {
     python_script: String,
+    python_path: String,
 }
 
 impl FuturesProvider {
     pub fn new() -> Self {
         Self {
             python_script: "scripts/futures_fetcher.py".to_string(),
+            // 复用 Fetcher 的跨平台 Python 探测 (Windows 上 "python3" 不存在)
+            python_path: crate::fetcher::Fetcher::find_python_path(),
         }
     }
 
     /// 调用 Python 脚本获取数据
     fn call_python(&self, args: &[&str]) -> Result<serde_json::Value> {
-        let output = Command::new("python3")
+        let output = Command::new(&self.python_path)
             .arg(&self.python_script)
             .args(args)
             .output()?;

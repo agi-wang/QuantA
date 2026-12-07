@@ -46,23 +46,35 @@ impl Fetcher {
         PathBuf::from("./scripts/akshare_fetcher.py")
     }
     
-    /// 查找 Python 解释器
-    fn find_python_path() -> String {
+    /// 查找 Python 解释器 (跨平台: Linux/macOS/Windows)
+    pub(crate) fn find_python_path() -> String {
         // 优先使用 uv 管理的 Python
         let candidates = [
             ".venv/bin/python",
             ".venv/bin/python3",
             "python3",
             "python",
+            // Windows 上的 Python 启动器 (py.exe)
+            "py",
         ];
-        
+
         for path in &candidates {
-            if Command::new(path).arg("--version").output().is_ok() {
-                return path.to_string();
+            // 注意: Windows 应用执行别名 (python3.exe) 在 Python 未安装时也能
+            // spawn 成功, 但实际执行会返回退出码 9009, 所以必须检查退出状态,
+            // 而不能只判断 spawn 是否成功
+            if let Ok(output) = Command::new(path).arg("--version").output() {
+                if output.status.success() {
+                    return path.to_string();
+                }
             }
         }
-        
-        "python3".to_string()
+
+        // 兜底: Windows 上 "python3" 通常不存在, 用 py 启动器
+        if cfg!(windows) {
+            "py".to_string()
+        } else {
+            "python3".to_string()
+        }
     }
     
     /// 执行 Python 脚本
